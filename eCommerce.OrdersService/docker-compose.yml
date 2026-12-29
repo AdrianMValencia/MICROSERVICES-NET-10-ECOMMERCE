@@ -1,0 +1,77 @@
+services:
+  ecommerce.ordersservice.api:
+    # image: adrianmvalencia/ecommerce-microservice-orders:v1.0
+    build:
+     context: .
+     dockerfile: src/eCommerce.OrdersService.Api/Dockerfile
+    image: ecommerce.ordersservice.api
+    environment:
+     MONGODB_HOST: mongo-host-microserviceorders
+     MONGODB_PORT: 27017
+     MONGODB_DATABASE: eCommerceOrdersServiceDb
+     UsersMicroserviceName: ecommerce.usersservice.api
+     UsersMicroservicePort: 9090
+     ProductsMicroserviceName: ecommerce.productsservice.api
+     ProductsMicroservicePort: 8080
+     REDIS_HOST: redis
+     REDIS_PORT: 6379
+     RABBITMQ_HOST: rabbitmq
+     RABBITMQ_USER: user
+     RABBITMQ_PASSWORD: password
+     RABBITMQ_PORT: 5672
+     RABBITMQ_Products_Exchange: products.exchange
+    ports:
+     - 7000:7000
+    networks:
+     - microservices-orders-network
+     - ecommerce-global-network
+    depends_on:
+     - container-mongodb
+ 
+  container-mongodb:
+    image: mongo:latest
+    ports:
+     - 27017:27017
+    volumes:
+     - ./mongo-init:/docker-entrypoint-initdb.d
+    networks:
+     - microservices-orders-network
+    hostname: mongo-host-microserviceorders
+
+  redis:
+   image: redis:latest
+   ports:
+    - 6379:6379
+   volumes:
+    - C:\Projects amechato\MICROSERVICES .NET 10 - ECOMMERCE\eCommerce.OrdersService\redis-cache:/data
+   networks:
+    - ecommerce-global-network
+   hostname: redis
+
+  apigateway:
+   image: apigateway
+   build:
+    context: .
+    dockerfile: gateway/eCommerce.ApiGateway/Dockerfile
+   ports:
+    - 5000:8080
+   networks:
+    - ecommerce-global-network
+
+  rabbitmq:
+   image: rabbitmq:4.2.2-management
+   ports:
+    - 5672:5672
+    - 15672:15672
+   environment:
+    RABBITMQ_DEFAULT_USER: user
+    RABBITMQ_DEFAULT_PASS: password
+   networks:
+    - ecommerce-global-network
+
+networks:
+  microservices-orders-network:
+   driver: bridge  
+  ecommerce-global-network:
+   driver: bridge
+   external: true

@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-microservice-deployment
+  namespace: ecommerce-nsp
+  labels:
+    app: orders-microservice
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: orders-microservice
+  template:
+    metadata:
+      labels:
+        app: orders-microservice
+    spec:
+      containers:
+      - name: orders-microservice
+        image: amechatoecommercereg.azurecr.io/orders-microservice:latest
+        ports:
+        - containerPort: 7000
+        env:
+         - name: ASPNETCORE_ENVIRONMENT
+           value: Development
+         - name: MONGODB_HOST
+           value: mongodb
+         - name: MONGODB_PORT
+           value: "27017"
+         - name: MONGODB_DATABASE
+           value: eCommerceOrdersServiceDb
+         - name: UsersMicroserviceName
+           value: users-microservice
+         - name: UsersMicroservicePort
+           value: "9090"
+         - name: ProductsMicroserviceName
+           value: products-microservice
+         - name: ProductsMicroservicePort
+           value: "8080"
+         - name: REDIS_HOST
+           value: redis
+         - name: REDIS_PORT
+           value: "6379"
+         - name: RABBITMQ_HOST
+           value: rabbitmq
+         - name: RABBITMQ_PORT
+           value: "5672"
+         - name: RABBITMQ_USER
+           valueFrom:
+             secretKeyRef:
+               name: rabbitmq-credentials
+               key: RABBITMQ_USER
+         - name: RABBITMQ_PASSWORD
+           valueFrom:
+              secretKeyRef:
+                name: rabbitmq-credentials
+                key: RABBITMQ_PASSWORD
+         - name: RABBITMQ_Products_Exchange
+           value: products.exchange

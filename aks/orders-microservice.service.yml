@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: orders-microservice
+  namespace: ecommerce-nsp
+spec:
+  selector:
+    app: orders-microservice #Revisar app de deployment
+  ports:
+    - protocol: TCP
+      port: 7000
+      targetPort: 7000
+  type: ClusterIP

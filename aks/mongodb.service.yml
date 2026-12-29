@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongodb
+  namespace: ecommerce-nsp
+spec:
+  selector:
+    app: mongodb #Revisar app de deployment
+  ports:
+    - protocol: TCP
+      port: 27017
+      targetPort: 27017
+  type: ClusterIP

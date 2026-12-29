@@ -1,0 +1,54 @@
+{
+  "Routes": [
+    {
+      "UpstreamPathTemplate": "/gateway/orders",
+      "DownstreamPathTemplate": "/api/orders",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "orders-microservice",
+          "Port": 7000
+        }
+      ],
+      "UpstreamHttpMethod": [
+        "Get"
+      ],
+      "DownstreamScheme": "http"
+    },
+    {
+      "UpstreamPathTemplate": "/gateway/product/{productID}",
+      "DownstreamPathTemplate": "/api/product/{productID}",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "products-microservice",
+          "Port": 8080
+        }
+      ],
+      "QoSOptions": {
+        "ExceptionsAllowedBeforeBreaking": 3,
+        "DurationOfBreak": 10000,
+        "TimeoutValue": 5000
+      },
+      "RateLimitOptions": {
+        "ClientIdHeader": "ClientId",
+        "EnableRateLimiting": true,
+        "EnableHeaders": true,
+        "Limit": 3,
+        "Period": "1m",
+        "Wait": "30s",
+        "StatusCode": 429,
+        "QuotaMessage": "¡Se superó la cuota de llamadas API! Se admiten {0} por {1}",
+        "KeyPrefix": "ocelot-rate-limit"
+      },
+      "UpstreamHttpMethod": [
+        "Get"
+      ],
+      "DownstreamScheme": "http",
+      "CacheOptions": {
+        "TltSeconds": 30
+      }
+    }
+  ],
+  "GlobalConfiguration": {
+    "BaseUrl": "http://localhost:5000"
+  }
+}

@@ -1,0 +1,25 @@
+﻿apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: demoapp-deployment
+  labels:
+    app: demo-api-app
+    environment: development
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: demoapp
+  template:
+    metadata:
+      labels:
+        app: demoapp
+    spec:
+      containers:
+          - name: demoapp-container
+            image: amechatoecommercereg.azurecr.io/demoapp:latest
+            ports:
+             - containerPort: 80
+            env:
+             - name: ASPNETCORE_ENVIRONMENT
+               value: "Development"

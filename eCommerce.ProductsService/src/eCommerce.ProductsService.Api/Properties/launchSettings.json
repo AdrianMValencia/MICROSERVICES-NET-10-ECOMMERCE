@@ -1,0 +1,49 @@
+{
+  "profiles": {
+    "http": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "MYSQL_PORT": "3306",
+        "MYSQL_DATABASE": "eCommerceProductsServiceDb",
+        "MYSQL_USER": "root",
+        "MYSQL_PASSWORD": "admin123",
+        "MYSQL_HOST": "localhost"
+      },
+      "dotnetRunMessages": true,
+      "applicationUrl": "http://localhost:5146"
+    },
+    "https": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "MYSQL_PORT": "3306",
+        "MYSQL_DATABASE": "eCommerceProductsServiceDb",
+        "MYSQL_USER": "root",
+        "MYSQL_PASSWORD": "admin123",
+        "MYSQL_HOST": "localhost"
+      },
+      "dotnetRunMessages": true,
+      "applicationUrl": "https://localhost:7149;http://localhost:5146"
+    },
+    "Container (Dockerfile)": {
+      "commandName": "Docker",
+      "launchBrowser": true,
+      "launchUrl": "{Scheme}://{ServiceHost}:{ServicePort}",
+      "environmentVariables": {
+        "ASPNETCORE_HTTPS_PORTS": "8081",
+        "ASPNETCORE_HTTP_PORTS": "8080",
+        "MYSQL_PORT": "3306",
+        "MYSQL_DATABASE": "eCommerceProductsServiceDb",
+        "MYSQL_USER": "root",
+        "MYSQL_PASSWORD": "admin123",
+        "MYSQL_HOST": "localhost"
+      },
+      "publishAllPorts": true,
+      "useSSL": true
+    }
+  },
+  "$schema": "https://json.schemastore.org/launchsettings.json"
+}

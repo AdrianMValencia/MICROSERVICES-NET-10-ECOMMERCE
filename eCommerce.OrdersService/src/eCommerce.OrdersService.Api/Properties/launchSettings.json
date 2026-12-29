@@ -1,0 +1,61 @@
+{
+  "profiles": {
+    "http": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "MONGODB_HOST": "localhost",
+        "MONGODB_PORT": "27017",
+        "MONGODB_DATABASE": "eCommerceOrdersServiceDb",
+        "UsersMicroserviceName": "localhost",
+        "UsersMicroservicePort": "9090",
+        "ProductsMicroserviceName": "localhost",
+        "ProductsMicroservicePort": "8080",
+        "REDIS_HOST": "redis",
+        "REDIS_PORT": "6379"
+      },
+      "dotnetRunMessages": true,
+      "applicationUrl": "http://localhost:5161"
+    },
+    "https": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "MONGODB_HOST": "localhost",
+        "MONGODB_PORT": "27017",
+        "MONGODB_DATABASE": "eCommerceOrdersServiceDb",
+        "UsersMicroserviceName": "localhost",
+        "UsersMicroservicePort": "9090",
+        "ProductsMicroserviceName": "localhost",
+        "ProductsMicroservicePort": "8080",
+        "REDIS_HOST": "redis",
+        "REDIS_PORT": "6379"
+      },
+      "dotnetRunMessages": true,
+      "applicationUrl": "https://localhost:7009;http://localhost:5161"
+    },
+    "Container (Dockerfile)": {
+      "commandName": "Docker",
+      "launchBrowser": true,
+      "launchUrl": "{Scheme}://{ServiceHost}:{ServicePort}",
+      "environmentVariables": {
+        "ASPNETCORE_HTTPS_PORTS": "8081",
+        "ASPNETCORE_HTTP_PORTS": "8080",
+        "MONGODB_HOST": "localhost",
+        "MONGODB_PORT": "27017",
+        "MONGODB_DATABASE": "eCommerceOrdersServiceDb",
+        "UsersMicroserviceName": "localhost",
+        "UsersMicroservicePort": "9090",
+        "ProductsMicroserviceName": "localhost",
+        "ProductsMicroservicePort": "8080",
+        "REDIS_HOST": "redis",
+        "REDIS_PORT": "6379"
+      },
+      "publishAllPorts": true,
+      "useSSL": true
+    }
+  },
+  "$schema": "https://json.schemastore.org/launchsettings.json"
+}

@@ -1,0 +1,42 @@
+services:
+  ecommerce.productsservice.api:
+    # image: adrianmvalencia/ecommerce-microservice-products:v1.3
+    build:
+     context: .
+     dockerfile: src/eCommerce.ProductsService.Api/Dockerfile
+    image: ecommerce.productsservice.api
+    environment:
+      MYSQL_HOST: mysql-host-microserviceproducts
+      MYSQL_PORT: 3306
+      MYSQL_DATABASE: eCommerceProductsServiceDb
+      MYSQL_USER: root
+      MYSQL_PASSWORD: admin123
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_USER: user
+      RABBITMQ_PASSWORD: password
+      RABBITMQ_PORT: 5672
+      RABBITMQ_Products_Exchange: products.exchange
+    ports:
+     - 8080:8080
+    networks:
+     - microserviceproduct-network
+     - ecommerce-global-network
+    depends_on:
+     - container-mysql
+  container-mysql:
+    image: mysql:9.5.0
+    environment:
+     MYSQL_ROOT_PASSWORD: admin123
+    ports:
+     - 3306:3306
+    volumes:
+     - ./mysql-init:/docker-entrypoint-initdb.d
+    networks:
+     - microserviceproduct-network
+    hostname: mysql-host-microserviceproducts
+networks:
+ microserviceproduct-network:
+  driver: bridge
+ ecommerce-global-network:
+   driver: bridge
+   external: true
